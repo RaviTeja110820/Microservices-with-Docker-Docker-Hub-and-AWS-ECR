@@ -1,5 +1,92 @@
 # Microservices Project using Docker, Docker Hub, and AWS ECR
 
+# Architecture
+
+![Architecture](Architecture.png)
+
+
+```
+                    Project 2.2 Architecture
+      Containerizing Microservices and Publishing Images
+
+                          Developer
+                              │
+                     Writes Frontend &
+                      Backend Services
+                              │
+                              ▼
+                     Git Project Directory
+                              │
+              ┌───────────────┴───────────────┐
+              ▼                               ▼
+      Frontend Microservice           Backend Microservice
+         (app.js)                       (server.js)
+              │                               │
+              └───────────────┬───────────────┘
+                              ▼
+                     Docker Build Process
+                              │
+               Creates Docker Images
+                              │
+              ┌───────────────┴───────────────┐
+              ▼                               ▼
+      Frontend Docker Image          Backend Docker Image
+              │                               │
+              └───────────────┬───────────────┘
+                              ▼
+                      Tag Docker Images
+                              │
+              ┌───────────────┴───────────────┐
+              ▼                               ▼
+          Docker Hub                    AWS ECR
+       (Public Registry)           (Private Registry)
+```
+
+# Workflow
+
+```
+                  Project 2.2 Workflow
+
+Create Frontend Service
+          │
+          ▼
+Create Backend Service
+          │
+          ▼
+Create Dockerfiles
+          │
+          ▼
+Build Docker Images
+          │
+          ▼
+Verify Images Locally
+          │
+          ▼
+Tag Docker Images
+          │
+          ▼
+Push Images to Docker Hub
+          │
+          ▼
+Login to AWS ECR
+          │
+          ▼
+Tag Images for ECR
+          │
+          ▼
+Push Images to AWS ECR
+          │
+          ▼
+Verify Images in Docker Hub
+          │
+          ▼
+Verify Images in AWS ECR
+```
+
+
+
+
+
 ## Beginner Friendly Complete Notes (AWS Ubuntu EC2)
 
 ---
